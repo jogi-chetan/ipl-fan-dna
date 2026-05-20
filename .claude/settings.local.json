@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:agentforce-f1-demo-80d14dd6fb43.herokuapp.com)",
+      "mcp__slack__slack_search_public_and_private",
+      "mcp__slack__slack_search_channels",
+      "mcp__slack__slack_read_channel",
+      "WebSearch"
+    ]
+  }
+}

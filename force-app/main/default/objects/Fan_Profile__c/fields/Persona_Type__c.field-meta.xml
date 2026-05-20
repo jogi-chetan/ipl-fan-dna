@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Persona_Type__c</fullName>
+    <description>The IPL fan persona archetype determined by the IPL Fan Coach agent based on conversation analysis.</description>
+    <label>Persona Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>superfan</fullName>
+                <default>false</default>
+                <label>Superfan</label>
+            </value>
+            <value>
+                <fullName>statsNerd</fullName>
+                <default>false</default>
+                <label>Stats Nerd</label>
+            </value>
+            <value>
+                <fullName>atmosphereLover</fullName>
+                <default>false</default>
+                <label>Atmosphere Lover</label>
+            </value>
+            <value>
+                <fullName>playerLoyalist</fullName>
+                <default>false</default>
+                <label>Player Loyalist</label>
+            </value>
+            <value>
+                <fullName>weekendCasual</fullName>
+                <default>false</default>
+                <label>Weekend Casual</label>
+            </value>
+            <value>
+                <fullName>risingFan</fullName>
+                <default>false</default>
+                <label>Rising Fan</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

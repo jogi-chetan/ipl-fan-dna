@@ -1,0 +1,12 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "ipl-fan-dna",
+  "namespace": "",
+  "sfdcLoginUrl": "https://storm-207aff1299105f.my.salesforce.com",
+  "sourceApiVersion": "66.0"
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Session_Id__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Unique session identifier from the Agentforce chat session. Used to retrieve the profile after the agent creates it.</description>
+    <externalId>true</externalId>
+    <label>Session ID</label>
+    <length>255</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

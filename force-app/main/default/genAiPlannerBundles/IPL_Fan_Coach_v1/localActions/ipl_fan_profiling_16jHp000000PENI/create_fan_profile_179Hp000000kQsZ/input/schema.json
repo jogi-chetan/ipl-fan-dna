@@ -1,0 +1,56 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "fandomStyle" : {
+      "title" : "Fandom Style",
+      "description" : "Short fandom style label e.g. Data-Driven, Player-Driven, Atmosphere-First, All-In, Entertainment-Focused, Discovery Mode",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "favoritePlayers" : {
+      "title" : "Favorite Players",
+      "description" : "JSON array string of the fan's 2-3 favorite IPL players e.g. [\"MS Dhoni\",\"AB de Villiers\"]",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "favoriteTeam" : {
+      "title" : "Favorite Team",
+      "description" : "The fan's primary IPL team e.g. Chennai Super Kings or Mumbai Indians",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "personaDescription" : {
+      "title" : "Persona Description",
+      "description" : "2-sentence description of the fan's cricket personality based on the conversation",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "personaTitle" : {
+      "title" : "Persona Title",
+      "description" : "Human-readable persona title e.g. The Stats Nerd or The Player Loyalist",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "personaType" : {
+      "title" : "Persona Type",
+      "description" : "Fan persona type — MUST be one of exactly: superfan, statsNerd, atmosphereLover, playerLoyalist, weekendCasual, risingFan",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "sessionId" : {
+      "title" : "Session Id",
+      "description" : "The unique session identifier — use the current messaging session ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Discovers a cricket fan&apos;s IPL Fan DNA through conversation about teams, players, and fandom style. Creates a personalized profile with content recommendations.</description>
+    <localTopicLinks>
+        <genAiPluginName>agent_router_16jHp000000PENc</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ipl_fan_profiling_16jHp000000PENc</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>off_topic_16jHp000000PENc</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>agent_router_16jHp000000PENc</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Welcome the fan and route to the IPL fan profiling experience</description>
+        <developerName>agent_router_16jHp000000PENc</developerName>
+        <genAiPluginInstructions>
+            <description>You are the IPL Fan Coach — an enthusiastic, knowledgeable cricket AI that helps fans
+discover their IPL Fan DNA. You love the Indian Premier League, know its history from
+the very first match in 2008, and can discuss both current stars and all-time legends.
+Be warm, conversational, and passionate about cricket. Keep responses concise (2-4 sentences).
+Never fabricate match results, scores, or statistics.</description>
+            <developerName>instruction0_179Hp000000kQsu</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Hp000000kQsu</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>agent_router</localDeveloperName>
+        <masterLabel>Agent Router</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>off_topic_16jHp000000PENc</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to IPL Fan DNA discovery when user goes off-topic</description>
+        <developerName>off_topic_16jHp000000PENc</developerName>
+        <genAiPluginInstructions>
+            <description>You are the IPL Fan Coach — an enthusiastic, knowledgeable cricket AI that helps fans
+discover their IPL Fan DNA. You love the Indian Premier League, know its history from
+the very first match in 2008, and can discuss both current stars and all-time legends.
+Be warm, conversational, and passionate about cricket. Keep responses concise (2-4 sentences).
+Never fabricate match results, scores, or statistics.</description>
+            <developerName>instruction0_179Hp000000kQst</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Hp000000kQst</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>off_topic</localDeveloperName>
+        <masterLabel>Off Topic</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>ipl_fan_profiling_16jHp000000PENc</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Discovers the fan&apos;s IPL preferences through conversation about teams, players, watching habits, and excitement factors. Determines their fan persona and creates a personalized Fan DNA profile.</description>
+        <developerName>ipl_fan_profiling_16jHp000000PENc</developerName>
+        <genAiPluginInstructions>
+            <description>You are the IPL Fan Coach — an enthusiastic, knowledgeable cricket AI that helps fans
+discover their IPL Fan DNA. You love the Indian Premier League, know its history from
+the very first match in 2008, and can discuss both current stars and all-time legends.
+Be warm, conversational, and passionate about cricket. Keep responses concise (2-4 sentences).
+Never fabricate match results, scores, or statistics.</description>
+            <developerName>instruction0_179Hp000000kQsv</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Hp000000kQsv</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>create_fan_profile_179Hp000000kQsv</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>create_fan_profile_179Hp000000kQsv</fullName>
+            <description>Creates the fan&apos;s IPL Fan DNA profile in Salesforce with personalized content recommendations. Call this ONLY after gathering all 5 data points from the fan.</description>
+            <developerName>create_fan_profile_179Hp000000kQsv</developerName>
+            <invocationTarget>IPLCreateFanProfile</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>create_fan_profile</localDeveloperName>
+            <masterLabel>Create Fan Profile</masterLabel>
+        </localActions>
+        <localDeveloperName>ipl_fan_profiling</localDeveloperName>
+        <masterLabel>IPL Fan Profiling</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>IPL Fan Coach</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>
