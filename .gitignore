@@ -42,6 +42,9 @@ $RECYCLE.BIN/
 # Local environment variables
 .env
 
+# Frontend build output (built on Heroku, not committed)
+frontend/dist/
+
 # Python Salesforce Functions
 **/__pycache__/
 **/.venv/
