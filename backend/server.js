@@ -53,22 +53,62 @@ let _agentTokenExpiry = 0;
 async function getConnection() {
   if (_conn && _conn.accessToken) return _conn;
 
-  const conn = new jsforce.Connection({
-    instanceUrl: SF_ORG_URL,
-    version: SF_API_VERSION.replace('v', ''),
-  });
-
   const { SF_ACCESS_TOKEN } = process.env;
+  const { default: fetch } = await import('node-fetch');
+
+  let accessToken;
 
   if (SF_ACCESS_TOKEN) {
-    // DEV MODE: use access token from sf CLI (set via SF_ACCESS_TOKEN in .env)
-    conn.accessToken = SF_ACCESS_TOKEN;
-  } else if (SF_USERNAME && SF_PASSWORD) {
-    // PRODUCTION: username-password OAuth (password must include security token)
-    await conn.login(SF_USERNAME, SF_PASSWORD);
+    // DEV MODE: use access token from sf CLI
+    accessToken = SF_ACCESS_TOKEN;
+  } else if (SF_CLIENT_ID && SF_CLIENT_SECRET) {
+    // PRODUCTION: try Client Credentials first, fall back to Username-Password
+    let tokenRes;
+
+    // Try client_credentials first
+    try {
+      tokenRes = await fetch(`${SF_ORG_URL}/services/oauth2/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          grant_type: 'client_credentials',
+          client_id: SF_CLIENT_ID,
+          client_secret: SF_CLIENT_SECRET,
+        }).toString(),
+      });
+      if (!tokenRes.ok) tokenRes = null;
+    } catch { tokenRes = null; }
+
+    // Fall back to Username-Password if client_credentials fails
+    if (!tokenRes) {
+      tokenRes = await fetch(`${SF_ORG_URL}/services/oauth2/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          grant_type: 'password',
+          client_id: SF_CLIENT_ID,
+          client_secret: SF_CLIENT_SECRET,
+          username: SF_USERNAME,
+          password: SF_PASSWORD,
+        }).toString(),
+      });
+    }
+
+    if (!tokenRes.ok) {
+      const err = await tokenRes.text();
+      throw new Error(`Salesforce OAuth failed: ${err}`);
+    }
+    const data = await tokenRes.json();
+    accessToken = data.access_token;
   } else {
-    throw new Error('Set SF_ACCESS_TOKEN (dev) or SF_USERNAME + SF_PASSWORD (production)');
+    throw new Error('Set SF_ACCESS_TOKEN (dev) or SF_CLIENT_ID + SF_CLIENT_SECRET (production)');
   }
+
+  const conn = new jsforce.Connection({
+    instanceUrl: SF_ORG_URL,
+    accessToken,
+    version: SF_API_VERSION.replace('v', ''),
+  });
 
   _conn = conn;
   return conn;
