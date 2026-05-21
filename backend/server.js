@@ -202,17 +202,56 @@ function detectPersona(text) {
 }
 
 function detectPlayers(text) {
+  const t = text.toLowerCase();
+  // Each entry: [canonical full name, ...aliases/keywords to match]
   const players = [
-    'MS Dhoni','Virat Kohli','Rohit Sharma','Jasprit Bumrah','Ravindra Jadeja',
-    'AB de Villiers','Chris Gayle','Shane Warne','Lasith Malinga','Kieron Pollard',
-    'David Warner','Rashid Khan','Andre Russell','Sunil Narine','Jos Buttler',
-    'Brendon McCullum','Adam Gilchrist','Faf du Plessis','Dwayne Bravo','Imran Tahir',
-    'Glenn Maxwell','Kagiso Rabada','Pat Cummins','Shubman Gill','Yashasvi Jaiswal',
-    'Suryakumar Yadav','Rinku Singh','Hardik Pandya','Ruturaj Gaikwad','KL Rahul',
-    'Sanju Samson','Mohammed Siraj','Bhuvneshwar Kumar','Travis Head','Heinrich Klaasen',
+    ['MS Dhoni',          'dhoni', 'ms dhoni', 'msd', 'captain cool', 'thala'],
+    ['Virat Kohli',       'kohli', 'virat', 'king kohli', 'king virat'],
+    ['Rohit Sharma',      'rohit', 'hitman', 'rohit sharma'],
+    ['Jasprit Bumrah',    'bumrah', 'jasprit'],
+    ['Ravindra Jadeja',   'jadeja', 'jaddu', 'ravindra jadeja'],
+    ['AB de Villiers',    'ab de villiers', 'abd', 'mr 360', 'de villiers', 'abdevilliers'],
+    ['Chris Gayle',       'gayle', 'universe boss', 'chris gayle'],
+    ['Shane Warne',       'warne', 'shane warne'],
+    ['Lasith Malinga',    'malinga', 'lasith'],
+    ['Kieron Pollard',    'pollard', 'kieron', 'polly'],
+    ['David Warner',      'warner', 'david warner', 'davey warner'],
+    ['Rashid Khan',       'rashid', 'rashid khan'],
+    ['Andre Russell',     'russell', 'andre russell', 'dre russ'],
+    ['Sunil Narine',      'narine', 'sunil narine'],
+    ['Jos Buttler',       'buttler', 'jos buttler'],
+    ['Brendon McCullum',  'mccullum', 'brendon'],
+    ['Adam Gilchrist',    'gilchrist', 'gilly', 'adam gilchrist'],
+    ['Faf du Plessis',    'faf', 'du plessis', 'faafu'],
+    ['Dwayne Bravo',      'bravo', 'dj bravo', 'champion', 'dwayne bravo'],
+    ['Imran Tahir',       'tahir', 'imran tahir'],
+    ['Glenn Maxwell',     'maxwell', 'big show', 'glenn maxwell'],
+    ['Kagiso Rabada',     'rabada', 'kagiso'],
+    ['Pat Cummins',       'cummins', 'pat cummins'],
+    ['Shubman Gill',      'gill', 'shubman'],
+    ['Yashasvi Jaiswal',  'jaiswal', 'yashasvi'],
+    ['Suryakumar Yadav',  'suryakumar', 'sky', 'surya'],
+    ['Rinku Singh',       'rinku'],
+    ['Hardik Pandya',     'hardik', 'hardik pandya'],
+    ['Ruturaj Gaikwad',   'ruturaj', 'gaikwad'],
+    ['KL Rahul',          'kl rahul', 'rahul', 'k.l. rahul'],
+    ['Sanju Samson',      'sanju', 'samson'],
+    ['Mohammed Siraj',    'siraj', 'mohammed siraj'],
+    ['Travis Head',       'travis head', 'travis'],
+    ['Heinrich Klaasen',  'klaasen', 'heinrich'],
+    ['Sachin Tendulkar',  'sachin', 'tendulkar', 'master blaster', 'little master'],
+    ['Yuvraj Singh',      'yuvraj', 'yuvi'],
+    ['Sourav Ganguly',    'ganguly', 'dada', 'sourav'],
   ];
-  const found = players.filter(p => text.toLowerCase().includes(p.toLowerCase()));
-  return JSON.stringify(found.length > 0 ? found.slice(0, 3) : []);
+
+  const found = [];
+  for (const [canonical, ...aliases] of players) {
+    if (aliases.some(alias => t.includes(alias))) {
+      found.push(canonical);
+      if (found.length >= 3) break;
+    }
+  }
+  return JSON.stringify(found);
 }
 
 async function createProfileViaApex(sessionId, conversationText) {
