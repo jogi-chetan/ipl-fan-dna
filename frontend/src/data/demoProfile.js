@@ -72,7 +72,7 @@ export const DEMO_PROFILE = {
     city: 'Mumbai',
     description:
       'The greatest rivalry in IPL history — Dhoni vs Mumbai at Wankhede under the lights. As a Player Loyalist, this is your must-attend match.',
-    ticketUrl: 'https://www.iplt20.com/tickets',
+    ticketUrl: 'https://www.district.in/events/ipl-ticket-booking',
     status: 'Available',
   },
 }

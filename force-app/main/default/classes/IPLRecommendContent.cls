@@ -228,7 +228,7 @@ public with sharing class IPLRecommendContent {
                 'venue'       => 'Narendra Modi Stadium',
                 'city'        => 'Ahmedabad',
                 'description' => 'The biggest night in Indian cricket. 132,000 fans, the brightest stars, and one team lifting the trophy. A superfan like you belongs in the world\'s largest cricket stadium for the IPL Final.',
-                'ticketUrl'   => 'https://www.iplt20.com/tickets'
+                'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
             },
             'statsNerd' => new Map<String, Object>{
                 'name'        => 'CSK vs MI — The Classic Rivalry',
@@ -236,7 +236,7 @@ public with sharing class IPLRecommendContent {
                 'venue'       => 'Wankhede Stadium',
                 'city'        => 'Mumbai',
                 'description' => 'The most analytically rich fixture in IPL history — 5x champions vs 5x champions. Powerplay vs death overs, Bumrah vs Jadeja, DRS calls under the lights. A stats nerd\'s dream match.',
-                'ticketUrl'   => 'https://www.iplt20.com/tickets'
+                'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
             },
             'atmosphereLover' => new Map<String, Object>{
                 'name'        => 'KKR vs MI — Eden Gardens Night Match',
@@ -244,7 +244,7 @@ public with sharing class IPLRecommendContent {
                 'venue'       => 'Eden Gardens',
                 'city'        => 'Kolkata',
                 'description' => 'Eden Gardens with 68,000 fans under floodlights is the loudest place in world cricket. The Knight Riders faithful, the drumbeats, the Bollywood music — no stadium experience compares.',
-                'ticketUrl'   => 'https://www.iplt20.com/tickets'
+                'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
             },
             'playerLoyalist' => new Map<String, Object>{
                 'name'        => 'RCB vs CSK — The Battle of Legends',
@@ -252,7 +252,7 @@ public with sharing class IPLRecommendContent {
                 'venue'       => 'M. Chinnaswamy Stadium',
                 'city'        => 'Bengaluru',
                 'description' => 'Virat Kohli at Chinnaswamy vs MS Dhoni in his final IPL seasons. Two legends, two iconic franchises, one electric night. If you follow players more than teams, this is your match.',
-                'ticketUrl'   => 'https://www.iplt20.com/tickets'
+                'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
             },
             'weekendCasual' => new Map<String, Object>{
                 'name'        => 'MI vs RCB — Wankhede Weekend Blockbuster',
@@ -260,7 +260,7 @@ public with sharing class IPLRecommendContent {
                 'venue'       => 'Wankhede Stadium',
                 'city'        => 'Mumbai',
                 'description' => 'Two of IPL\'s biggest brands, biggest stars, and biggest fan bases — perfect for a casual Sunday match with friends. Sixes, drama, and the sea breeze at Wankhede.',
-                'ticketUrl'   => 'https://www.iplt20.com/tickets'
+                'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
             },
             'risingFan' => new Map<String, Object>{
                 'name'        => 'SRH vs GT — New Era Clash',
@@ -268,7 +268,7 @@ public with sharing class IPLRecommendContent {
                 'venue'       => 'Rajiv Gandhi International Stadium',
                 'city'        => 'Hyderabad',
                 'description' => 'SRH and GT are two of the most exciting modern IPL teams with young guns, big hitting, and fast bowling. A great first match to attend — incredible value, electric crowd, spectacular cricket.',
-                'ticketUrl'   => 'https://www.iplt20.com/tickets'
+                'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
             }
         };
 
