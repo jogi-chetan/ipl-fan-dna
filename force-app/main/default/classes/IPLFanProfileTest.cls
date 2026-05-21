@@ -110,7 +110,7 @@ private class IPLFanProfileTest {
     static void testRecommend_allPersonas() {
         List<String> personas = new List<String>{
             'superfan', 'statsNerd', 'atmosphereLover',
-            'playerLoyalist', 'weekendCasual', 'risingFan'
+            'playerLoyalist', 'dramaAddict', 'powerFan'
         };
 
         List<IPLRecommendContent.InputParams> inputs = new List<IPLRecommendContent.InputParams>();

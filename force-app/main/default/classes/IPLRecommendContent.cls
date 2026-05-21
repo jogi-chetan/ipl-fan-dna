@@ -27,7 +27,7 @@ public with sharing class IPLRecommendContent {
 
     // ─── Input / Output ───────────────────────────────────────────────────────
     public class InputParams {
-        @InvocableVariable(label='Persona Type' description='Fan persona: superfan, statsNerd, atmosphereLover, playerLoyalist, weekendCasual, risingFan' required=true)
+        @InvocableVariable(label='Persona Type' description='Fan persona: superfan, statsNerd, atmosphereLover, playerLoyalist, dramaAddict, powerFan' required=true)
         public String personaType;
 
         @InvocableVariable(label='Favorite Team' description='Fan primary IPL team name used to tailor merch recommendations' required=false)
@@ -56,7 +56,7 @@ public with sharing class IPLRecommendContent {
         for (InputParams input : inputs) {
             OutputParams output = new OutputParams();
             try {
-                String persona = String.isBlank(input.personaType) ? 'weekendCasual' : input.personaType.trim();
+                String persona = String.isBlank(input.personaType) ? 'powerFan' : input.personaType.trim();
                 String team    = String.isBlank(input.favoriteTeam)  ? ''              : input.favoriteTeam.trim();
                 String shopUrl = TEAM_SHOP.containsKey(team) ? TEAM_SHOP.get(team) : FALLBACK_SHOP;
 
@@ -137,31 +137,31 @@ public with sharing class IPLRecommendContent {
                     ytSearch('MS Dhoni IPL greatest moments calm under pressure finishes'),
                     'The mind, the gloves, the bat — Dhoni at his greatest across 16 IPL seasons.')
             },
-            'weekendCasual' => new List<Object>{
-                clip('c1', 'IPL Best Sixes Ever | Biggest Hits Compilation',
-                    ytSearch('IPL best sixes ever biggest hits compilation all time'),
-                    'The biggest, longest and most outrageous sixes in IPL history.'),
-                clip('c2', 'Rinku Singh 5 Sixes in Last Over vs Gujarat Titans | IPL 2023',
-                    ytSearch('Rinku Singh 5 sixes last over Gujarat Titans IPL 2023'),
-                    'The most viral IPL moment — 5 sixes off the last 5 balls to win the match.'),
-                clip('c3', 'Best IPL Run Chases | Last Over Thrillers Compilation',
-                    ytSearch('best IPL run chases last over thrillers compilation'),
-                    'The greatest come-from-behind run chases across all IPL seasons.')
+            'dramaAddict' => new List<Object>{
+                clip('c1', 'Best Super Overs in IPL History | Greatest Tie-Breakers',
+                    ytSearch('best super overs IPL history greatest tie breakers'),
+                    'The most dramatic super overs in IPL history — when one over decides everything.'),
+                clip('c2', 'Rinku Singh 5 Sixes off Last 5 Balls | The Greatest Last-Over Chase',
+                    ytSearch('Rinku Singh 5 sixes last 5 balls Gujarat Titans IPL 2023'),
+                    'The most viral IPL moment ever — Rinku Singh steals an impossible win with the last 5 balls.'),
+                clip('c3', 'Greatest IPL Last-Over Finishes | Nail-Biting Chases Compilation',
+                    ytSearch('greatest IPL last over finishes nail biting chases compilation'),
+                    'Every heartbreak and miracle finish — the most tense last overs in IPL history.')
             },
-            'risingFan' => new List<Object>{
-                clip('c1', 'IPL Explained for Beginners | How Indian Premier League Works',
-                    ytSearch('IPL explained beginners how Indian Premier League works rules teams'),
-                    'Everything you need to enjoy your first IPL season — rules, teams and rivalries.'),
-                clip('c2', 'Best IPL Moments for New Fans | Top Highlights to Watch First',
-                    ytSearch('best IPL moments new fans top highlights cricket'),
-                    'The must-watch moments that will make you fall in love with IPL cricket.'),
-                clip('c3', 'IPL History From 2008 to 2024 | All Iconic Moments',
-                    ytSearch('IPL history 2008 2024 all iconic moments cricket'),
-                    'From McCullum\'s 158* on opening night to Kohli\'s first title — the full IPL story.')
+            'powerFan' => new List<Object>{
+                clip('c1', 'Chris Gayle 175 Not Out | The Most Destructive T20 Innings Ever',
+                    ytSearch('Chris Gayle 175 not out full highlights IPL 2013 world record'),
+                    '17 sixes, 66 balls — the greatest power-hitting innings in T20 cricket history.'),
+                clip('c2', 'Glenn Maxwell 201 Not Out with Cramps | The Miracle Innings',
+                    ytSearch('Glenn Maxwell 201 not out cramps RCB IPL 2023'),
+                    'Maxwell played the greatest T20 innings ever — 201* against DC while barely able to run.'),
+                clip('c3', 'IPL Best Sixes Ever | Power Hitting Compilation All Time',
+                    ytSearch('IPL best sixes ever power hitting compilation all time biggest'),
+                    'The longest, cleanest and most outrageous sixes ever struck in IPL history.')
             }
         };
 
-        return clipsByPersona.containsKey(persona) ? clipsByPersona.get(persona) : clipsByPersona.get('weekendCasual');
+        return clipsByPersona.containsKey(persona) ? clipsByPersona.get(persona) : clipsByPersona.get('powerFan');
     }
 
     private static Map<String, Object> clip(String id, String title, String url, String clipDesc) {
@@ -198,21 +198,21 @@ public with sharing class IPLRecommendContent {
                 merch('m3', 'MS Dhoni #7 Signed CSK Cap (Limited Edition)', '₹3,999', 'Collectibles', 'https://www.shopcsk.com/'),
                 merch('m4', teamShort + ' Player Legend Poster Series', '₹799', 'Collectibles', shopUrl)
             },
-            'weekendCasual' => new List<Object>{
-                merch('m1', 'IPL Fan T-Shirt — All Teams Edition', '₹699', 'Apparel', FALLBACK_SHOP),
-                merch('m2', teamShort + ' Casual Fan Cap', '₹599', 'Apparel', shopUrl),
-                merch('m3', 'IPL Coffee Mug — Limited Edition 2025', '₹449', 'Lifestyle', FALLBACK_SHOP),
-                merch('m4', 'IPL Phone Case — Your Team', '₹349', 'Lifestyle', FALLBACK_SHOP)
+            'powerFan' => new List<Object>{
+                merch('m1', teamShort + ' Official Home Jersey 2025', '₹1,499', 'Apparel', shopUrl),
+                merch('m2', 'IPL Greatest Sixes — Collector\'s Edition Poster', '₹799', 'Collectibles', FALLBACK_SHOP),
+                merch('m3', teamShort + ' Power Hitter Training Tee', '₹999', 'Apparel', shopUrl),
+                merch('m4', 'IPL 2025 Season Cap (Official)', '₹599', 'Apparel', shopUrl)
             },
-            'risingFan' => new List<Object>{
-                merch('m1', 'IPL Starter Fan Kit — Cap + Tee + Scarf', '₹1,299', 'Fan Gear', FALLBACK_SHOP),
-                merch('m2', teamShort + ' Official Home Jersey 2025', '₹1,499', 'Apparel', shopUrl),
-                merch('m3', 'Cricket Explained: The IPL Fan\'s Handbook', '₹499', 'Books', FALLBACK_SHOP),
-                merch('m4', 'IPL 2025 Season Sticker Pack (All 10 Teams)', '₹199', 'Lifestyle', FALLBACK_SHOP)
+            'dramaAddict' => new List<Object>{
+                merch('m1', teamShort + ' Official Home Jersey 2025', '₹1,499', 'Apparel', shopUrl),
+                merch('m2', 'IPL Super Over & Last-Over Moments Poster', '₹599', 'Collectibles', FALLBACK_SHOP),
+                merch('m3', teamShort + ' 2025 Season Cap (Official)', '₹799', 'Apparel', shopUrl),
+                merch('m4', 'IPL Greatest Finishes — Coffee Table Book', '₹1,299', 'Collectibles', FALLBACK_SHOP)
             }
         };
 
-        return merchByPersona.containsKey(persona) ? merchByPersona.get(persona) : merchByPersona.get('weekendCasual');
+        return merchByPersona.containsKey(persona) ? merchByPersona.get(persona) : merchByPersona.get('powerFan');
     }
 
     private static Map<String, Object> merch(String id, String name, String price, String category, String url) {
@@ -254,27 +254,27 @@ public with sharing class IPLRecommendContent {
                 'description' => 'Virat Kohli at Chinnaswamy vs MS Dhoni in his final IPL seasons. Two legends, two iconic franchises, one electric night. If you follow players more than teams, this is your match.',
                 'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
             },
-            'weekendCasual' => new Map<String, Object>{
-                'name'        => 'MI vs RCB — Wankhede Weekend Blockbuster',
-                'date'        => 'May 4, 2025',
-                'venue'       => 'Wankhede Stadium',
-                'city'        => 'Mumbai',
-                'description' => 'Two of IPL\'s biggest brands, biggest stars, and biggest fan bases — perfect for a casual Sunday match with friends. Sixes, drama, and the sea breeze at Wankhede.',
-                'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
-            },
-            'risingFan' => new Map<String, Object>{
-                'name'        => 'SRH vs GT — New Era Clash',
-                'date'        => 'April 12, 2025',
+            'powerFan' => new Map<String, Object>{
+                'name'        => 'SRH vs MI — Rajiv Gandhi Stadium Power Spectacular',
+                'date'        => 'April 20, 2025',
                 'venue'       => 'Rajiv Gandhi International Stadium',
                 'city'        => 'Hyderabad',
-                'description' => 'SRH and GT are two of the most exciting modern IPL teams with young guns, big hitting, and fast bowling. A great first match to attend — incredible value, electric crowd, spectacular cricket.',
+                'description' => 'SRH broke the IPL record for highest team total in 2024 at this very ground. Travis Head, Abhishek Sharma, Klaasen — if you\'re here for sixes and 220+ totals, this is your match.',
+                'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
+            },
+            'dramaAddict' => new Map<String, Object>{
+                'name'        => 'MI vs KKR — Wankhede Last-Over Thriller',
+                'date'        => 'April 27, 2025',
+                'venue'       => 'Wankhede Stadium',
+                'city'        => 'Mumbai',
+                'description' => 'MI vs KKR has produced more super overs and last-ball finishes than any other IPL fixture. If you live for drama, this is the match built for you — unpredictable, relentless and electric.',
                 'ticketUrl'   => 'https://www.district.in/events/ipl-ticket-booking'
             }
         };
 
         Map<String, Object> matched = matchByPersona.containsKey(persona)
             ? matchByPersona.get(persona)
-            : matchByPersona.get('weekendCasual');
+            : matchByPersona.get('powerFan');
 
         // Override with team-specific match if we know the team
         if (String.isNotBlank(team) && (persona == 'superfan' || persona == 'playerLoyalist')) {

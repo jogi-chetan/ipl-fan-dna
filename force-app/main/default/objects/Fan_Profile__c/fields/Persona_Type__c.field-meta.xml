@@ -31,14 +31,14 @@
                 <label>Player Loyalist</label>
             </value>
             <value>
-                <fullName>weekendCasual</fullName>
+                <fullName>dramaAddict</fullName>
                 <default>false</default>
-                <label>Weekend Casual</label>
+                <label>Drama Addict</label>
             </value>
             <value>
-                <fullName>risingFan</fullName>
+                <fullName>powerFan</fullName>
                 <default>false</default>
-                <label>Rising Fan</label>
+                <label>Power Fan</label>
             </value>
         </valueSetDefinition>
     </valueSet>

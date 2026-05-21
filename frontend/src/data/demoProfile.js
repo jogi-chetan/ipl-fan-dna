@@ -81,12 +81,12 @@ export const DEMO_PROFILE = {
  * Persona emoji mapping
  */
 export const PERSONA_EMOJI = {
-  superfan: '🏏',
+  superfan: '🏆',
   statsNerd: '📊',
   atmosphereLover: '🎉',
   playerLoyalist: '⭐',
-  weekendCasual: '😎',
-  risingFan: '🌱',
+  dramaAddict: '🎭',
+  powerFan: '💥',
 }
 
 /**

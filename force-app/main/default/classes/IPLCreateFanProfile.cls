@@ -117,17 +117,17 @@ public with sharing class IPLCreateFanProfile {
         'statsNerd'      => 'The Stats Nerd',
         'atmosphereLover'=> 'The Atmosphere Lover',
         'playerLoyalist' => 'The Player Loyalist',
-        'weekendCasual'  => 'The Weekend Casual',
-        'risingFan'      => 'The Rising Fan'
+        'dramaAddict'    => 'The Drama Addict',
+        'powerFan'       => 'The Power Fan'
     };
 
     private static final Map<String, String> PERSONA_DESCRIPTIONS = new Map<String, String>{
-        'superfan'       => 'You watch every match and know every stat — your team\'s results define your week. Cricket is not a hobby, it\'s a lifestyle.',
+        'superfan'       => 'You watch every match and know every stat — your team\'s results define your week. Win or lose, you never switch, and no auction decision escapes your scrutiny.',
         'statsNerd'      => 'Economy rates, strike rates, NRR — you\'re always three overs ahead of the commentators. Cricket is a numbers game and you\'re winning it.',
-        'atmosphereLover'=> 'The crowd roar, the Bollywood beats, the sea of team colours — you live for the stadium experience. The result matters, but the atmosphere is everything.',
+        'atmosphereLover'=> 'The crowd roar, the Bollywood beats, the sea of team colours — you live for the stadium experience. You\'d rather watch a forgettable match live than a classic on TV.',
         'playerLoyalist' => 'You don\'t just follow a team, you follow a player. Their triumphs are yours, their setbacks hurt, and no transfer changes your loyalty.',
-        'weekendCasual'  => 'You tune in for the big matches and blockbuster finishes. Cricket is your weekend entertainment and you enjoy every moment without the stress.',
-        'risingFan'      => 'You\'re discovering the magic of IPL cricket — the rivalries, the legends, the drama. Your journey as a fan is just beginning.'
+        'dramaAddict'    => 'Super overs, last-ball sixes, impossible chases — that\'s your IPL. A 220-run blowout bores you, but 3 wickets needed off the last ball? That\'s your religion.',
+        'powerFan'       => 'You\'re here for the sixes. Gayle\'s 175, Maxwell\'s 201, Russell\'s destruction in the death overs — cricket as pure entertainment at its most explosive.'
     };
 
     private static final Map<String, String> PERSONA_FANDOM_STYLES = new Map<String, String>{
@@ -135,8 +135,8 @@ public with sharing class IPLCreateFanProfile {
         'statsNerd'      => 'Data-Driven',
         'atmosphereLover'=> 'Atmosphere-First',
         'playerLoyalist' => 'Player-Driven',
-        'weekendCasual'  => 'Entertainment-Focused',
-        'risingFan'      => 'Discovery Mode'
+        'dramaAddict'    => 'Drama-First',
+        'powerFan'       => 'Entertainment-First'
     };
 
     public static String getPersonaTitle(String personaType) {

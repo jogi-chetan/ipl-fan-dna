@@ -51,18 +51,16 @@ let _agentToken = null;
 let _agentTokenExpiry = 0;
 
 async function getConnection() {
-  if (_conn && _conn.accessToken) return _conn;
+  // Always get a fresh token via refresh — don't cache the connection
+  // (access tokens expire in ~2h; SFDX refresh tokens don't expire)
 
   const { SF_ACCESS_TOKEN, SFDX_AUTH_URL } = process.env;
   const { default: fetch } = await import('node-fetch');
 
   let accessToken;
 
-  if (SF_ACCESS_TOKEN) {
-    // DEV: direct token from sf CLI (.env)
-    accessToken = SF_ACCESS_TOKEN;
-
-  } else if (SFDX_AUTH_URL) {
+  if (SFDX_AUTH_URL) {
+    // PREFERRED (dev + prod): refresh token never expires — always use this first
     // PRODUCTION: parse SFDX auth URL and refresh — format: force://clientId:secret:refreshToken@instanceUrl
     // e.g. force://PlatformCLI::5Aep...@storm-xxx.my.salesforce.com
     const match = SFDX_AUTH_URL.match(/^force:\/\/([^:]*):([^:]*):([^@]+)@(.+)$/);
@@ -86,8 +84,11 @@ async function getConnection() {
     const data = await res.json();
     accessToken = data.access_token;
 
+  } else if (SF_ACCESS_TOKEN) {
+    // FALLBACK: raw access token from sf CLI (expires in ~2h, use only if no SFDX_AUTH_URL)
+    accessToken = SF_ACCESS_TOKEN;
   } else {
-    throw new Error('Set SF_ACCESS_TOKEN (dev) or SFDX_AUTH_URL (production) in environment');
+    throw new Error('Set SFDX_AUTH_URL (preferred) or SF_ACCESS_TOKEN in environment');
   }
 
   const conn = new jsforce.Connection({
@@ -101,24 +102,32 @@ async function getConnection() {
 }
 
 // Get the Agentforce "named user" JWT — required for Agentforce Sessions API
-// This mirrors what sf CLI does in useNamedUserJwt()
+// Mirrors sf CLI useNamedUserJwt(): sends SF access token as Cookie sid,
+// receives a separate Agentforce JWT in access_token field.
+// Must use node-fetch directly — jsforce conn.request() follows redirects to HTML.
 async function getAgentToken() {
   if (_agentToken && Date.now() < _agentTokenExpiry) return _agentToken;
 
   const conn = await getConnection();
   const sfAccessToken = conn.accessToken;
 
-  const resp = await conn.request({
+  const { default: fetch } = await import('node-fetch');
+  const res = await fetch(`${SF_ORG_URL}/agentforce/bootstrap/nameduser`, {
     method: 'GET',
-    url: `${SF_ORG_URL}/agentforce/bootstrap/nameduser`,
     headers: {
       'Content-Type': 'application/json',
-      Cookie: `sid=${sfAccessToken}`,
+      'Cookie': `sid=${sfAccessToken}`,
+      'Authorization': `Bearer ${sfAccessToken}`,
     },
   });
 
-  _agentToken = resp.access_token;
-  _agentTokenExpiry = Date.now() + 50 * 60 * 1000; // 50 min cache
+  if (!res.ok) throw new Error(`Bootstrap failed ${res.status}: ${await res.text()}`);
+  const data = await res.json();
+
+  if (!data.access_token) throw new Error(`Bootstrap returned no access_token: ${JSON.stringify(data)}`);
+
+  _agentToken = data.access_token;
+  _agentTokenExpiry = Date.now() + 90 * 60 * 1000; // 90 min (Agentforce JWT is longer-lived)
   console.log('[agent-token] Obtained Agentforce named user JWT');
   return _agentToken;
 }
@@ -192,13 +201,39 @@ function detectTeam(text) {
 
 function detectPersona(text) {
   const t = text.toLowerCase();
-  if (t.includes('stat') || t.includes('economy') || t.includes('nrr') || t.includes('strike rate') || t.includes('data') || t.includes('analytics') || t.includes('number')) return 'statsNerd';
-  if (t.includes('atmosphere') || t.includes('crowd') || t.includes('stadium') || t.includes('vibe') || t.includes('energy') || t.includes('roar') || t.includes('spectacle') || t.includes('bollywood')) return 'atmosphereLover';
-  if (t.includes('follow') && (t.includes('player') || t.includes('dhoni') || t.includes('kohli') || t.includes('abd') || t.includes('bumrah'))) return 'playerLoyalist';
-  if (t.includes('dhoni') || t.includes('kohli') || t.includes('de villier') || t.includes('gayle') || t.includes('bumrah')) return 'playerLoyalist';
-  if (t.includes('casual') || t.includes('weekend') || t.includes('occasionally') || t.includes('sometimes') || t.includes('entertainment')) return 'weekendCasual';
-  if (t.includes('new to') || t.includes('just start') || t.includes('recently') || t.includes('getting into') || t.includes('learning') || t.includes('discovering')) return 'risingFan';
-  return 'superfan';
+
+  // Q4 — Fan Interest signals (primary classifier)
+  const isDataNerd      = t.includes('data nerd') || t.includes('stats') || t.includes('statistic') || t.includes('economy rate') || t.includes('nrr') || t.includes('strike rate') || t.includes('analytics') || t.includes('numbers');
+  const isAtmosphere    = t.includes('atmosphere') || t.includes('stadium') || t.includes('festival') || t.includes('crowd') || t.includes('vibe') || t.includes('bollywood') || t.includes('experience');
+  const isDieHard       = t.includes('die-hard') || t.includes('die hard') || t.includes('every match') || t.includes('all match') || t.includes('never miss') || t.includes('lifelong') || t.includes('always support');
+  const isCasual        = t.includes('casual') || t.includes('big game') || t.includes('big match') || t.includes('sometimes') || t.includes('occasionally') || t.includes('entertainment');
+
+  // Q3 — Game Interest signals (secondary, refines casual)
+  const likesHighScoring = t.includes('high scoring') || t.includes('high-scoring') || t.includes('slug') || t.includes('six') || t.includes('sixes') || t.includes('220') || t.includes('230') || t.includes('power hit');
+  const likesDrama       = t.includes('tense') || t.includes('last over') || t.includes('last ball') || t.includes('super over') || t.includes('nail') || t.includes('thriller') || t.includes('finish') || t.includes('chase');
+
+  // Q2 — Player Interest signals (refines die-hard)
+  const isPlayerFirst   = t.includes('player') && (t.includes('follow') || t.includes('favourite') || t.includes('favorite') || t.includes('love') || t.includes('devotee'));
+
+  // Classification: Q4 is primary driver
+  if (isDataNerd)    return 'statsNerd';
+  if (isAtmosphere)  return 'atmosphereLover';
+
+  if (isDieHard) {
+    if (isPlayerFirst) return 'playerLoyalist';
+    return 'superfan';
+  }
+
+  if (isCasual || likesDrama || likesHighScoring) {
+    if (likesDrama && !likesHighScoring) return 'dramaAddict';
+    if (likesHighScoring)               return 'powerFan';
+    return 'powerFan'; // default casual
+  }
+
+  // Fallback: check Q2 player devotion signals
+  if (isPlayerFirst) return 'playerLoyalist';
+
+  return 'superfan'; // default die-hard
 }
 
 function detectPlayers(text) {
@@ -399,8 +434,8 @@ app.post('/api/v1/send-streaming-message', verifyHmac, async (req, res) => {
     const agentProfileMatch = responseText.match(/Profile\s+ID[:\s]+([A-Za-z0-9]{15,18})/i);
     let profileId = agentProfileMatch ? agentProfileMatch[1] : null;
 
-    // Backend creates profile after turn 5 if agent didn't
-    if (!profileId && !state.profileId && state.turns >= 5) {
+    // Backend creates profile after turn 4 (one per question) if agent didn't
+    if (!profileId && !state.profileId && state.turns >= 4) {
       console.log(`[send] Turn ${state.turns} — creating profile from backend`);
       try {
         profileId = await createProfileViaApex(sessionId, state.conversationText);

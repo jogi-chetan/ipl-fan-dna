@@ -1,0 +1,35 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "favoritePlayers" : {
+      "title" : "Favorite Players",
+      "description" : "JSON array of 1-3 player names e.g. [\"MS Dhoni\"] or [\"Jasprit Bumrah\",\"Rohit Sharma\"]",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "favoriteTeam" : {
+      "title" : "Favorite Team",
+      "description" : "The fan's IPL team e.g. Chennai Super Kings, Mumbai Indians, RCB, KKR",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "personaType" : {
+      "title" : "Persona Type",
+      "description" : "MUST be exactly one of: superfan, statsNerd, atmosphereLover, playerLoyalist, weekendCasual, risingFan",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "sessionId" : {
+      "title" : "Session Id",
+      "description" : "The MessagingSession ID — use the linked session variable",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
