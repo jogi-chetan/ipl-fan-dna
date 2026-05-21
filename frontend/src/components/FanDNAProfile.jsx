@@ -235,7 +235,7 @@ function ClipRow({ clip }) {
 
       {/* Duration + Watch link */}
       <div className="flex flex-col items-end gap-1 flex-shrink-0">
-        <span className="text-[#6B7280] text-xs">{clip.duration}</span>
+        {clip.duration && <span className="text-[#6B7280] text-xs">{clip.duration}</span>}
         <span className="text-[#60A5FA] text-xs font-bold uppercase tracking-wider group-hover:translate-x-0.5 transition-transform duration-200">
           Watch →
         </span>
