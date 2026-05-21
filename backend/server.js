@@ -53,55 +53,41 @@ let _agentTokenExpiry = 0;
 async function getConnection() {
   if (_conn && _conn.accessToken) return _conn;
 
-  const { SF_ACCESS_TOKEN } = process.env;
+  const { SF_ACCESS_TOKEN, SFDX_AUTH_URL } = process.env;
   const { default: fetch } = await import('node-fetch');
 
   let accessToken;
 
   if (SF_ACCESS_TOKEN) {
-    // DEV MODE: use access token from sf CLI
+    // DEV: direct token from sf CLI (.env)
     accessToken = SF_ACCESS_TOKEN;
-  } else if (SF_CLIENT_ID && SF_CLIENT_SECRET) {
-    // PRODUCTION: try Client Credentials first, fall back to Username-Password
-    let tokenRes;
 
-    // Try client_credentials first
-    try {
-      tokenRes = await fetch(`${SF_ORG_URL}/services/oauth2/token`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          grant_type: 'client_credentials',
-          client_id: SF_CLIENT_ID,
-          client_secret: SF_CLIENT_SECRET,
-        }).toString(),
-      });
-      if (!tokenRes.ok) tokenRes = null;
-    } catch { tokenRes = null; }
+  } else if (SFDX_AUTH_URL) {
+    // PRODUCTION: parse SFDX auth URL and refresh — format: force://clientId:secret:refreshToken@instanceUrl
+    // e.g. force://PlatformCLI::5Aep...@storm-xxx.my.salesforce.com
+    const match = SFDX_AUTH_URL.match(/^force:\/\/([^:]*):([^:]*):([^@]+)@(.+)$/);
+    if (!match) throw new Error('Invalid SFDX_AUTH_URL format');
+    const [, clientId, , refreshToken] = match;
 
-    // Fall back to Username-Password if client_credentials fails
-    if (!tokenRes) {
-      tokenRes = await fetch(`${SF_ORG_URL}/services/oauth2/token`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          grant_type: 'password',
-          client_id: SF_CLIENT_ID,
-          client_secret: SF_CLIENT_SECRET,
-          username: SF_USERNAME,
-          password: SF_PASSWORD,
-        }).toString(),
-      });
+    const res = await fetch(`${SF_ORG_URL}/services/oauth2/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'refresh_token',
+        client_id: clientId || 'PlatformCLI',
+        refresh_token: refreshToken,
+      }).toString(),
+    });
+
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(`Token refresh failed: ${err}`);
     }
-
-    if (!tokenRes.ok) {
-      const err = await tokenRes.text();
-      throw new Error(`Salesforce OAuth failed: ${err}`);
-    }
-    const data = await tokenRes.json();
+    const data = await res.json();
     accessToken = data.access_token;
+
   } else {
-    throw new Error('Set SF_ACCESS_TOKEN (dev) or SF_CLIENT_ID + SF_CLIENT_SECRET (production)');
+    throw new Error('Set SF_ACCESS_TOKEN (dev) or SFDX_AUTH_URL (production) in environment');
   }
 
   const conn = new jsforce.Connection({
